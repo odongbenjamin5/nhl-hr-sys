@@ -1,0 +1,22 @@
+{
+  "name": "nhl/hr-management",
+  "description": "Development test dependencies for the procedural NHL HR application",
+  "type": "project",
+  "license": "proprietary",
+  "require": {
+    "php": ">=8.0",
+    "phpoffice/phpspreadsheet": "^2.3",
+    "dompdf/dompdf": "^3.1.6"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^9.6"
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "NhlHr\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "phpunit --configuration phpunit.xml"
+  }
+}

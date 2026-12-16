@@ -1,0 +1,6 @@
+Options -Indexes
+DirectoryIndex index.php
+
+<FilesMatch "^(\.|composer\.|package(-lock)?\.|phpunit\.|playwright|README|.*\.sql)$">
+    Require all denied
+</FilesMatch>

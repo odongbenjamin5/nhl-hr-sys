@@ -1,0 +1,22 @@
+<VirtualHost *:80>
+    ServerName hr.example.test
+    DocumentRoot "D:/DEPLOY/nhl-hr/public"
+
+    <Directory "D:/DEPLOY/nhl-hr/public">
+        Options FollowSymLinks
+        AllowOverride All
+        Require all granted
+    </Directory>
+
+    SetEnv APP_ENV production
+    SetEnv APP_URL http://hr.example.test
+    SetEnv NHL_DB_HOST 127.0.0.1
+    SetEnv NHL_DB_PORT 3306
+    SetEnv NHL_DB_NAME nhl_hr
+    SetEnv NHL_DB_USER nhl_hr_app
+    SetEnv NHL_DB_PASS replace-with-a-strong-unique-password
+    SetEnv NHL_COOKIE_SECURE false
+
+    ErrorLog "logs/nhl_hr_error.log"
+    CustomLog "logs/nhl_hr_access.log" combined
+</VirtualHost>

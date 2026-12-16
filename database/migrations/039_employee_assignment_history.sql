@@ -1,0 +1,23 @@
+CREATE TABLE employee_assignment_history (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    employee_id INT UNSIGNED NOT NULL,
+    previous_department_id INT UNSIGNED NULL,
+    new_department_id INT UNSIGNED NULL,
+    previous_position_id INT UNSIGNED NULL,
+    new_position_id INT UNSIGNED NULL,
+    job_grade_id INT UNSIGNED NULL,
+    effective_date DATE NOT NULL,
+    reason VARCHAR(255) NULL,
+    changed_by_user_id INT UNSIGNED NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    KEY idx_assignment_history_employee (employee_id, effective_date),
+    KEY idx_assignment_history_department (previous_department_id, new_department_id),
+    CONSTRAINT fk_assignment_history_employee FOREIGN KEY (employee_id) REFERENCES employees(id) ON DELETE RESTRICT,
+    CONSTRAINT fk_assignment_history_previous_department FOREIGN KEY (previous_department_id) REFERENCES departments(id) ON DELETE SET NULL,
+    CONSTRAINT fk_assignment_history_new_department FOREIGN KEY (new_department_id) REFERENCES departments(id) ON DELETE SET NULL,
+    CONSTRAINT fk_assignment_history_previous_position FOREIGN KEY (previous_position_id) REFERENCES positions(id) ON DELETE SET NULL,
+    CONSTRAINT fk_assignment_history_new_position FOREIGN KEY (new_position_id) REFERENCES positions(id) ON DELETE SET NULL,
+    CONSTRAINT fk_assignment_history_grade FOREIGN KEY (job_grade_id) REFERENCES job_grades(id) ON DELETE SET NULL,
+    CONSTRAINT fk_assignment_history_user FOREIGN KEY (changed_by_user_id) REFERENCES users(id) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
